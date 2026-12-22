@@ -312,7 +312,7 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   roofRightSlope.rotation.x = 0.46;
   roofRightSlope.castShadow = true;
   roofGroup.add(roofLeftSlope, roofRightSlope);
-  boothGroup.add(roofGroup);
+  roofGroup.visible = false;
 
   // Side privacy half-curtains (left & right back half)
   const sidePanelMat = new THREE.MeshStandardMaterial({ color: '#0b1f4b', roughness: 0.85, side: THREE.DoubleSide });
@@ -1113,6 +1113,117 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   astroStandee.castShadow = true;
   boothGroup.add(astroStandee);
 
+  // Left Outside: Gift table (lollipops, keychains, UET shirts)
+  const giftTable = new THREE.Group();
+  giftTable.position.set(-3.55, 0, -0.2);
+  giftTable.rotation.y = Math.PI / 2;
+  const giftTop = new THREE.Mesh(
+    new THREE.BoxGeometry(1.6, 0.05, 0.7),
+    new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.6 })
+  );
+  giftTop.position.y = 0.78;
+  giftTop.castShadow = true;
+  giftTable.add(giftTop);
+  const giftCloth = new THREE.Mesh(
+    new THREE.BoxGeometry(1.64, 0.5, 0.04),
+    new THREE.MeshStandardMaterial({ color: '#0b1f4b', roughness: 0.85 })
+  );
+  giftCloth.position.set(0, 0.52, 0.34);
+  giftTable.add(giftCloth);
+  const giftLegMat = new THREE.MeshStandardMaterial({ color: '#cbd5e1', metalness: 0.4, roughness: 0.4 });
+  [[-0.74, -0.3], [0.74, -0.3], [-0.74, 0.3], [0.74, 0.3]].forEach(([lx, lz]) => {
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.78, 8), giftLegMat);
+    leg.position.set(lx, 0.39, lz);
+    giftTable.add(leg);
+  });
+
+  // Lollipops in a holder (left)
+  const holder = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.1, 0.08, 0.1, 16),
+    new THREE.MeshStandardMaterial({ color: '#0284c7', roughness: 0.5 })
+  );
+  holder.position.set(-0.55, 0.855, 0);
+  giftTable.add(holder);
+  const popColors = ['#ef4444', '#f59e0b', '#22c55e', '#3b82f6', '#ec4899', '#a855f7'];
+  popColors.forEach((c, i) => {
+    const ang = (i / popColors.length) * Math.PI * 2;
+    const tilt = 0.28;
+    const stick = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.006, 0.006, 0.26, 6),
+      new THREE.MeshStandardMaterial({ color: '#f8fafc' })
+    );
+    const head = new THREE.Mesh(
+      new THREE.SphereGeometry(0.045, 14, 12),
+      new THREE.MeshStandardMaterial({ color: c, roughness: 0.3 })
+    );
+    const pop = new THREE.Group();
+    stick.position.y = 0.13;
+    head.position.y = 0.28;
+    pop.add(stick, head);
+    pop.position.set(-0.55, 0.9, 0);
+    pop.rotation.set(Math.sin(ang) * tilt, 0, Math.cos(ang) * tilt);
+    giftTable.add(pop);
+  });
+
+  // Keychains (middle)
+  const keyColors = ['#ffc82c', '#00d2ff', '#ef4444', '#ffffff'];
+  keyColors.forEach((c, i) => {
+    const tag = new THREE.Mesh(
+      new THREE.BoxGeometry(0.07, 0.008, 0.1),
+      new THREE.MeshStandardMaterial({ color: c, roughness: 0.4 })
+    );
+    tag.position.set(-0.12 + (i % 2) * 0.14, 0.808, -0.12 + Math.floor(i / 2) * 0.2);
+    tag.rotation.y = i * 0.5;
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(0.02, 0.004, 8, 16),
+      new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.7, roughness: 0.3 })
+    );
+    ring.rotation.x = Math.PI / 2;
+    ring.position.set(tag.position.x, 0.81, tag.position.z - 0.06);
+    giftTable.add(tag, ring);
+  });
+
+  // UET shirts folded in stacks (right)
+  const shirtColors = ['#0b1f4b', '#ffffff', '#0284c7'];
+  shirtColors.forEach((c, i) => {
+    for (let s = 0; s < 3; s += 1) {
+      const shirt = new THREE.Mesh(
+        new THREE.BoxGeometry(0.3, 0.04, 0.34),
+        new THREE.MeshStandardMaterial({ color: c, roughness: 0.9 })
+      );
+      shirt.position.set(0.32 + i * 0.34 - 0.2, 0.825 + s * 0.042, 0.02);
+      shirt.rotation.y = (s - 1) * 0.06;
+      shirt.castShadow = true;
+      giftTable.add(shirt);
+    }
+  });
+  const giftSignTex = createCanvasTexture(512, 128, (ctx, w, h) => {
+    ctx.fillStyle = '#0b1f4b';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#ffc82c';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(4, 4, w - 8, h - 8);
+    ctx.fillStyle = '#ffc82c';
+    ctx.font = '800 44px "Be Vietnam Pro", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('BÀN QUÀ TẶNG', w / 2, 58);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '600 26px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('Kẹo mút • Móc khóa • Áo UET', w / 2, 100);
+  });
+  const giftSign = new THREE.Mesh(
+    new THREE.BoxGeometry(1.2, 0.3, 0.03),
+    new THREE.MeshStandardMaterial({ map: giftSignTex, roughness: 0.5 })
+  );
+  giftSign.position.set(0, 1.18, -0.3);
+  giftTable.add(giftSign);
+  [-0.55, 0.55].forEach((sx) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.4, 8), giftLegMat);
+    post.position.set(sx, 0.98, -0.3);
+    giftTable.add(post);
+  });
+  boothGroup.add(giftTable);
+
   // Right Outside: A1 QR Vote Standee
   const qrTex = createCanvasTexture(256, 420, (ctx, w, h) => {
     ctx.fillStyle = '#0b1f4b';
@@ -1320,9 +1431,6 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
     }
 
     if (!reducedMotion) {
-      // Gentle spinning language wheel
-      spinWheelMesh.rotation.x = elapsed * 0.45;
-
       // Micromouse patrolling maze
       const segs = mousePath.length - 1;
       if (segs > 0) {
