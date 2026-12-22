@@ -28,6 +28,81 @@ function createStarShape(outerR, innerR, points = 5) {
   return shape;
 }
 
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Deterministic recursive-backtracker maze with an open 2x2 center goal (micromouse style)
+function generateMaze(n, seed) {
+  const rand = mulberry32(seed);
+  const cells = Array.from({ length: n * n }, () => ({ n: true, e: true, s: true, w: true, visited: false }));
+  const at = (c, r) => cells[r * n + c];
+  const stack = [[0, n - 1]];
+  at(0, n - 1).visited = true;
+  while (stack.length) {
+    const [c, r] = stack[stack.length - 1];
+    const options = [];
+    if (r > 0 && !at(c, r - 1).visited) options.push([c, r - 1, 'n', 's']);
+    if (r < n - 1 && !at(c, r + 1).visited) options.push([c, r + 1, 's', 'n']);
+    if (c > 0 && !at(c - 1, r).visited) options.push([c - 1, r, 'w', 'e']);
+    if (c < n - 1 && !at(c + 1, r).visited) options.push([c + 1, r, 'e', 'w']);
+    if (!options.length) {
+      stack.pop();
+      continue;
+    }
+    const [nc, nr, dir, opp] = options[Math.floor(rand() * options.length)];
+    at(c, r)[dir] = false;
+    at(nc, nr)[opp] = false;
+    at(nc, nr).visited = true;
+    stack.push([nc, nr]);
+  }
+  const m = n / 2;
+  at(m - 1, m - 1).e = at(m, m - 1).w = false;
+  at(m - 1, m).e = at(m, m).w = false;
+  at(m - 1, m - 1).s = at(m - 1, m).n = false;
+  at(m, m - 1).s = at(m, m).n = false;
+  return cells;
+}
+
+function solveMaze(cells, n, start) {
+  const m = n / 2;
+  const isGoal = (c, r) => (c === m - 1 || c === m) && (r === m - 1 || r === m);
+  const key = (c, r) => r * n + c;
+  const prev = new Map([[key(...start), null]]);
+  const queue = [start];
+  let end = null;
+  while (queue.length) {
+    const [c, r] = queue.shift();
+    if (isGoal(c, r)) {
+      end = [c, r];
+      break;
+    }
+    const cell = cells[key(c, r)];
+    const moves = [];
+    if (!cell.n) moves.push([c, r - 1]);
+    if (!cell.s) moves.push([c, r + 1]);
+    if (!cell.w) moves.push([c - 1, r]);
+    if (!cell.e) moves.push([c + 1, r]);
+    moves.forEach(([nc, nr]) => {
+      const k = key(nc, nr);
+      if (!prev.has(k)) {
+        prev.set(k, [c, r]);
+        queue.push([nc, nr]);
+      }
+    });
+  }
+  const path = [];
+  for (let p = end; p; p = prev.get(key(...p))) path.unshift(p);
+  return path;
+}
+
 function makeTextBadgeSprite(text, bg = '#0b1f4b', fg = '#ffffff') {
   const tex = createCanvasTexture(256, 84, (ctx, w, h) => {
     ctx.fillStyle = bg;
@@ -360,50 +435,47 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
       ctx.fill();
     }
 
-    // Circuit Tree Trunk & 5 Major Branches
-    ctx.strokeStyle = '#38bdf8';
-    ctx.lineWidth = 10;
+    // Circuit traces radiating from a central 5-point star (tree now stands outside the booth)
+    ctx.strokeStyle = 'rgba(56,189,248,0.55)';
+    ctx.lineWidth = 6;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(w / 2, h - 70);
-    ctx.lineTo(w / 2, 210);
-    // Branches
-    const branches = [
-      [w / 2, 420, 310, 320, 220, 320],
-      [w / 2, 420, 714, 320, 804, 320],
-      [w / 2, 330, 350, 220, 280, 170],
-      [w / 2, 330, 674, 220, 744, 170],
-      [w / 2, 230, w / 2 - 70, 140, w / 2 - 110, 120],
-      [w / 2, 230, w / 2 + 70, 140, w / 2 + 110, 120]
-    ];
-    branches.forEach(([x1, y1, x2, y2, x3, y3]) => {
+    [
+      [w / 2 - 120, 300, 180, 300, 140, 240],
+      [w / 2 + 120, 300, w - 180, 300, w - 140, 240],
+      [w / 2 - 100, 380, 220, 460, 140, 460],
+      [w / 2 + 100, 380, w - 220, 460, w - 140, 460]
+    ].forEach(([x1, y1, x2, y2, x3, y3]) => {
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
       ctx.lineTo(x3, y3);
     });
     ctx.stroke();
-
-    // Colorful student commitment leaves & stars
-    const leaves = [
-      [220, 310, '#4ade80'], [280, 270, '#86efac'], [330, 340, '#facc15'],
-      [275, 165, '#4ade80'], [355, 200, '#facc15'], [410, 140, '#4ade80'],
-      [460, 185, '#fde047'], [512, 120, '#ffc82c'], [565, 180, '#4ade80'],
-      [620, 140, '#86efac'], [680, 205, '#facc15'], [745, 165, '#4ade80'],
-      [710, 325, '#86efac'], [800, 310, '#facc15'], [440, 275, '#4ade80'],
-      [590, 270, '#4ade80'], [375, 290, '#fde047'], [645, 285, '#86efac']
-    ];
-    leaves.forEach(([lx, ly, col]) => {
-      ctx.fillStyle = col;
+    ctx.fillStyle = '#00d2ff';
+    [[140, 240], [w - 140, 240], [140, 460], [w - 140, 460]].forEach(([cx, cy]) => {
       ctx.beginPath();
-      ctx.ellipse(lx, ly, 22, 14, -0.35, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 9, 0, Math.PI * 2);
       ctx.fill();
     });
+
+    ctx.fillStyle = '#ffc82c';
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? 120 : 50;
+      const a = (i * Math.PI) / 5 - Math.PI / 2;
+      const x = w / 2 + Math.cos(a) * r;
+      const y = 330 + Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
 
     // Header & Footer text
     ctx.fillStyle = '#ffffff';
     ctx.font = '800 34px "Be Vietnam Pro", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('CÂY CÔNG NGHỆ 5 TỐT • MẦM XANH SỐ 9/1', w / 2, 62);
+    ctx.fillText('TRẠM VŨ TRỤ 5 TỐT • UET S-TECH STATION', w / 2, 62);
 
     ctx.fillStyle = '#93c5fd';
     ctx.font = '600 22px "Be Vietnam Pro", sans-serif';
@@ -441,46 +513,109 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   // =========================================================
   // 5. STATION 1 (LEFT, uetX): MICROMOUSE MAZE + DRONE
   // =========================================================
-  const st1Table = makeDrapedTable(0.85, 0.76, 1.75, '#17367a');
-  st1Table.position.set(-1.85, 0.03, 0.08);
+  // Compact back-corner table (drone + tuning laptop) to free the floor for the maze
+  const st1Table = makeDrapedTable(0.85, 0.76, 0.55, '#17367a');
+  st1Table.position.set(-1.85, 0.03, -1.05);
   boothGroup.add(st1Table);
 
-  // Wooden Micromouse Maze
-  const mazeGroup = new THREE.Group();
-  mazeGroup.position.set(-1.85, 0.81, 0.35);
-  const mazeBase = new THREE.Mesh(
-    new THREE.BoxGeometry(0.68, 0.03, 0.68),
-    new THREE.MeshStandardMaterial({ color: '#1e293b', roughness: 0.7 })
+  const laptopGroup = new THREE.Group();
+  laptopGroup.position.set(-1.62, 0.81, -1.02);
+  laptopGroup.rotation.y = 0.35;
+  const laptopBase = new THREE.Mesh(
+    new THREE.BoxGeometry(0.32, 0.015, 0.22),
+    new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.5, roughness: 0.35 })
   );
-  mazeGroup.add(mazeBase);
-  const wallMat = new THREE.MeshStandardMaterial({ color: '#f5d08a', roughness: 0.6 });
-  const walls = [
-    [0, 0.045, -0.33, 0.68, 0.07, 0.025],
-    [0, 0.045, 0.33, 0.68, 0.07, 0.025],
-    [-0.33, 0.045, 0, 0.025, 0.07, 0.68],
-    [0.33, 0.045, 0, 0.025, 0.07, 0.68],
-    [-0.12, 0.045, -0.08, 0.025, 0.07, 0.42],
-    [0.12, 0.045, 0.08, 0.025, 0.07, 0.42],
-    [0, 0.045, 0, 0.24, 0.07, 0.025]
-  ];
-  walls.forEach(([x, y, z, sx, sy, sz]) => {
-    const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), wallMat);
-    m.position.set(x, y, z);
-    mazeGroup.add(m);
-  });
+  const laptopScreen = new THREE.Mesh(
+    new THREE.BoxGeometry(0.32, 0.2, 0.012),
+    new THREE.MeshStandardMaterial({ color: '#0f172a', emissive: '#0284c7', emissiveIntensity: 0.35 })
+  );
+  laptopScreen.position.set(0, 0.1, -0.11);
+  laptopScreen.rotation.x = -0.25;
+  laptopGroup.add(laptopBase, laptopScreen);
+  boothGroup.add(laptopGroup);
 
-  // Animated tiny Micromouse robot
-  const mouseBot = new THREE.Mesh(
-    new THREE.BoxGeometry(0.08, 0.045, 0.09),
+  // Floor-level Micromouse maze (standard 18cm cells, 8x8 = 1.44m)
+  const MAZE_N = 8;
+  const CELL = 0.18;
+  const HALF = (MAZE_N * CELL) / 2;
+  const mazeCells = generateMaze(MAZE_N, 9012027);
+  const mazeGroup = new THREE.Group();
+  mazeGroup.position.set(-1.68, 0.03, 0.56);
+
+  const mazeBase = new THREE.Mesh(
+    new THREE.BoxGeometry(MAZE_N * CELL + 0.06, 0.02, MAZE_N * CELL + 0.06),
+    new THREE.MeshStandardMaterial({ color: '#111827', roughness: 0.85 })
+  );
+  mazeBase.position.y = 0.01;
+  mazeBase.receiveShadow = true;
+  mazeGroup.add(mazeBase);
+
+  const WALL_H = 0.05;
+  const WALL_T = 0.012;
+  const wallMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.5 });
+  const postMat = new THREE.MeshStandardMaterial({ color: '#dc2626', roughness: 0.5 });
+  const hWallGeo = new THREE.BoxGeometry(CELL, WALL_H, WALL_T);
+  const vWallGeo = new THREE.BoxGeometry(WALL_T, WALL_H, CELL);
+  const postGeo = new THREE.BoxGeometry(WALL_T * 1.6, WALL_H + 0.004, WALL_T * 1.6);
+  const wallY = 0.02 + WALL_H / 2;
+
+  function addWall(geo, x, z) {
+    const m = new THREE.Mesh(geo, wallMat);
+    m.position.set(x, wallY, z);
+    m.castShadow = true;
+    mazeGroup.add(m);
+  }
+
+  for (let r = 0; r < MAZE_N; r++) {
+    for (let c = 0; c < MAZE_N; c++) {
+      const cell = mazeCells[r * MAZE_N + c];
+      const cx = -HALF + CELL * (c + 0.5);
+      const cz = -HALF + CELL * (r + 0.5);
+      if (cell.n) addWall(hWallGeo, cx, cz - CELL / 2);
+      if (cell.w) addWall(vWallGeo, cx - CELL / 2, cz);
+      if (r === MAZE_N - 1 && cell.s) addWall(hWallGeo, cx, cz + CELL / 2);
+      if (c === MAZE_N - 1 && cell.e) addWall(vWallGeo, cx + CELL / 2, cz);
+    }
+  }
+  for (let r = 0; r <= MAZE_N; r++) {
+    for (let c = 0; c <= MAZE_N; c++) {
+      const p = new THREE.Mesh(postGeo, postMat);
+      p.position.set(-HALF + c * CELL, wallY, -HALF + r * CELL);
+      mazeGroup.add(p);
+    }
+  }
+
+  // Goal square marker in the 2x2 center
+  const goalPad = new THREE.Mesh(
+    new THREE.BoxGeometry(CELL * 2 - 0.03, 0.004, CELL * 2 - 0.03),
+    new THREE.MeshStandardMaterial({ color: '#ffc82c', emissive: '#f59e0b', emissiveIntensity: 0.35 })
+  );
+  goalPad.position.set(0, 0.022, 0);
+  mazeGroup.add(goalPad);
+
+  // Animated Micromouse robot following the solved path
+  const mouseBot = new THREE.Group();
+  const mouseBody = new THREE.Mesh(
+    new THREE.BoxGeometry(0.08, 0.03, 0.1),
     new THREE.MeshStandardMaterial({ color: '#22c55e', emissive: '#16a34a', emissiveIntensity: 0.35 })
   );
-  mouseBot.position.set(-0.22, 0.04, 0.22);
+  const mouseNose = new THREE.Mesh(
+    new THREE.BoxGeometry(0.05, 0.02, 0.02),
+    new THREE.MeshStandardMaterial({ color: '#00d2ff', emissive: '#0284c7', emissiveIntensity: 0.6 })
+  );
+  mouseNose.position.set(0, 0.008, -0.055);
+  mouseBot.add(mouseBody, mouseNose);
   mazeGroup.add(mouseBot);
   boothGroup.add(mazeGroup);
 
+  const mousePath = solveMaze(mazeCells, MAZE_N, [0, MAZE_N - 1]).map(
+    ([c, r]) => new THREE.Vector3(-HALF + CELL * (c + 0.5), 0.037, -HALF + CELL * (r + 0.5))
+  );
+  mouseBot.position.copy(mousePath[0]);
+
   // Quadcopter Drone on display stand (uetX)
   const droneGroup = new THREE.Group();
-  droneGroup.position.set(-1.85, 1.08, -0.45);
+  droneGroup.position.set(-2.02, 1.08, -1.08);
   const droneBody = new THREE.Mesh(
     new THREE.BoxGeometry(0.16, 0.06, 0.16),
     new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.5, roughness: 0.3 })
@@ -599,6 +734,99 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   );
   seedBasket.position.set(0.54, 0.85, -0.88);
   boothGroup.add(seedBasket);
+
+  // Freestanding 3D "Cây Công Nghệ 5 Tốt" placed OUTSIDE the booth (right side)
+  const techTree = new THREE.Group();
+  techTree.position.set(3.55, 0, 0.45);
+  techTree.rotation.y = -0.55;
+
+  const planter = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.34, 0.28, 0.38, 24),
+    new THREE.MeshStandardMaterial({ color: '#0b1f4b', roughness: 0.6 })
+  );
+  planter.position.y = 0.19;
+  planter.castShadow = true;
+  const planterRim = new THREE.Mesh(
+    new THREE.TorusGeometry(0.34, 0.02, 8, 32),
+    new THREE.MeshStandardMaterial({ color: '#00d2ff', roughness: 0.4 })
+  );
+  planterRim.rotation.x = Math.PI / 2;
+  planterRim.position.y = 0.38;
+  techTree.add(planter, planterRim);
+
+  const circuitMat = new THREE.MeshStandardMaterial({ color: '#38bdf8', emissive: '#0284c7', emissiveIntensity: 0.4, metalness: 0.4, roughness: 0.35 });
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.085, 1.55, 10), circuitMat);
+  trunk.position.y = 0.38 + 0.775;
+  trunk.castShadow = true;
+  techTree.add(trunk);
+
+  const branchSpecs = [
+    [1.05, 0, 0.9], [1.05, Math.PI, 0.9],
+    [1.35, Math.PI / 2, 0.8], [1.35, -Math.PI / 2, 0.8],
+    [1.6, Math.PI / 4, 0.7], [1.6, (5 * Math.PI) / 4, 0.7],
+    [1.75, (3 * Math.PI) / 4, 0.6], [1.75, -Math.PI / 4, 0.6]
+  ];
+  branchSpecs.forEach(([by, yaw, tilt]) => {
+    const len = 0.5;
+    const pivot = new THREE.Group();
+    pivot.position.y = by;
+    pivot.rotation.y = yaw;
+    const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.028, len, 6), circuitMat);
+    branch.position.set(Math.sin(tilt) * (len / 2), Math.cos(tilt) * (len / 2), 0);
+    branch.rotation.z = -tilt;
+    branch.castShadow = true;
+    pivot.add(branch);
+    techTree.add(pivot);
+  });
+
+  const leafColors = ['#4ade80', '#86efac', '#facc15', '#22c55e', '#fde047'];
+  const leafGeo = new THREE.SphereGeometry(0.06, 8, 6);
+  const leafMats = leafColors.map((c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55 }));
+  const leafRand = mulberry32(512);
+  for (let i = 0; i < 70; i++) {
+    const theta = leafRand() * Math.PI * 2;
+    const phi = Math.acos(1 - leafRand() * 1.6);
+    const rad = 0.35 + leafRand() * 0.3;
+    const leaf = new THREE.Mesh(leafGeo, leafMats[i % leafMats.length]);
+    leaf.position.set(
+      Math.sin(phi) * Math.cos(theta) * rad,
+      1.85 + Math.cos(phi) * rad * 0.75,
+      Math.sin(phi) * Math.sin(theta) * rad
+    );
+    leaf.scale.set(1, 0.45, 0.7);
+    leaf.rotation.set(leafRand() * Math.PI, leafRand() * Math.PI, 0);
+    leaf.castShadow = true;
+    techTree.add(leaf);
+  }
+
+  const treeStar = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(createStarShape(0.14, 0.06, 5), { depth: 0.04, bevelEnabled: false }),
+    new THREE.MeshStandardMaterial({ color: '#ffc82c', metalness: 0.45, roughness: 0.28, emissive: '#92400e', emissiveIntensity: 0.3 })
+  );
+  treeStar.position.set(0, 2.55, -0.02);
+  techTree.add(treeStar);
+
+  const treeSignTex = createCanvasTexture(512, 160, (ctx, w, h) => {
+    ctx.fillStyle = '#0b1f4b';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#4ade80';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(6, 6, w - 12, h - 12);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '800 40px "Be Vietnam Pro", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('CÂY CÔNG NGHỆ 5 TỐT', w / 2, 68);
+    ctx.fillStyle = '#86efac';
+    ctx.font = '700 26px "Be Vietnam Pro", sans-serif';
+    ctx.fillText('Dán lá cam kết • Mầm Xanh Số 9/1', w / 2, 118);
+  });
+  const treeSign = new THREE.Mesh(
+    new THREE.BoxGeometry(0.62, 0.2, 0.02),
+    new THREE.MeshStandardMaterial({ map: treeSignTex, roughness: 0.45 })
+  );
+  treeSign.position.set(0, 0.2, 0.33);
+  techTree.add(treeSign);
+  boothGroup.add(techTree);
 
   // =========================================================
   // 7. STATION 2 (RIGHT-BACK, RC): WIRE BUZZ + RUBIK + ROBOTIC ARM
@@ -932,8 +1160,8 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   const flowCurve = new THREE.CatmullRomCurve3([
     new THREE.Vector3(-1.3, 0.14, 3.05),
     new THREE.Vector3(-0.7, 0.14, 2.2),
-    new THREE.Vector3(-1.1, 0.14, 0.5),
-    new THREE.Vector3(-0.5, 0.14, -0.25),
+    new THREE.Vector3(-0.72, 0.14, 0.6),
+    new THREE.Vector3(-0.55, 0.14, -0.3),
     new THREE.Vector3(0.6, 0.14, -0.25),
     new THREE.Vector3(1.15, 0.14, 0.45),
     new THREE.Vector3(0.75, 0.14, 1.6),
@@ -979,7 +1207,7 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   // 12. INTERACTIVE HOTSPOTS & RAYCASTING
   // =========================================================
   const hotspotData = [
-    { id: 'station1', label: '1', name: 'Trạm 1: Học tập (Micromouse • uetX)', pos: [-1.85, 1.6, 0.1], color: '#0284c7' },
+    { id: 'station1', label: '1', name: 'Trạm 1: Học tập (Micromouse • uetX)', pos: [-1.68, 0.75, 0.56], color: '#0284c7' },
     { id: 'station2', label: '2', name: 'Trạm 2: Thể lực (Luồn dây & Robot • RC)', pos: [1.85, 1.6, -0.35], color: '#d97706' },
     { id: 'station3', label: '3', name: 'Trạm 3: Hội nhập (Visa 8 ngôn ngữ • 5SS)', pos: [1.85, 1.65, 0.72], color: '#4f46e5' },
     { id: 'station4', label: '4', name: 'Trạm 4: Tình nguyện (Lồng ươm IoT & Cây 5 Tốt)', pos: [0, 1.68, -0.88], color: '#16a34a' },
@@ -1096,11 +1324,16 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
       spinWheelMesh.rotation.x = elapsed * 0.45;
 
       // Micromouse patrolling maze
-      const mPhase = (elapsed * 0.35) % 4;
-      if (mPhase < 1) mouseBot.position.set(-0.22, 0.04, 0.22 - mPhase * 0.42);
-      else if (mPhase < 2) mouseBot.position.set(-0.22 + (mPhase - 1) * 0.22, 0.04, -0.2);
-      else if (mPhase < 3) mouseBot.position.set(0, 0.04, -0.2 + (mPhase - 2) * 0.42);
-      else mouseBot.position.set(-(mPhase - 3) * 0.22, 0.04, 0.22);
+      const segs = mousePath.length - 1;
+      if (segs > 0) {
+        const cycle = (elapsed * 2.2) % (segs + 2);
+        const prog = Math.min(cycle, segs);
+        const i = Math.min(Math.floor(prog), segs - 1);
+        const a = mousePath[i];
+        const b = mousePath[i + 1];
+        mouseBot.position.lerpVectors(a, b, prog - i);
+        mouseBot.rotation.y = Math.atan2(a.x - b.x, a.z - b.z);
+      }
 
       // Drone subtle hover + props spin
       droneGroup.position.y = 1.08 + Math.sin(elapsed * 2.5) * 0.03;

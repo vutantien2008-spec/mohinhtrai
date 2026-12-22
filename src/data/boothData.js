@@ -60,8 +60,8 @@ export const CAMERA_PRESETS = {
     summary:
       'Mở rộng lối đi chữ U thông thoáng cho 2 chiều khách vào – ra. Khu hậu cần sạc pin & dự phòng đặt kín sau backdrop để mặt trại luôn sạch gọn khi BGK chấm.',
     specs: [
-      'Cánh trái (1,6m): Trạm 1 uetX (Micromouse, dò line, Drone) đặt trong bóng râm chống lóa cảm biến',
-      'Trung tâm (1,8m): Trạm 4 Eco-Tech (Lồng ươm IoT + Backdrop Cây Công Nghệ 5 Tốt)',
+      'Cánh trái (1,6m): Trạm 1 uetX – Map Micromouse 1,44m trải sàn + bàn nhỏ góc sau (Drone, laptop)',
+      'Trung tâm (1,8m): Trạm 4 Eco-Tech (Lồng ươm IoT) – Cây Công Nghệ 5 Tốt dời ra ngoài cạnh phải trại',
       'Cánh phải (1,6m): Trạm 2 RC (Luồn dây LED, Rubik, Tay Robot) & Trạm 3 5SS (Visa 8 ngôn ngữ)',
       'Mép trước: Thảm đua Robot Nhện (1,5m × 2,5m) + Quầy Passport & QR Vote'
     ],
@@ -70,15 +70,16 @@ export const CAMERA_PRESETS = {
   station1: {
     id: 'station1',
     label: 'Trạm 1: Học tập',
-    pos: [-2.8, 2.1, 2.6],
-    target: [-1.65, 1.0, 0.1],
+    pos: [-2.9, 2.5, 2.8],
+    target: [-1.6, 0.2, 0.3],
     title: 'Trạm 1: Học tập tốt — Giải Mã Mê Cung (MAZE & AI)',
     badge: 'Tiêu chí 1/5 • uetX',
     club: 'CLB Điện tử & Tự động hóa (uetX)',
     summary:
       'Trình diễn trực tiếp Robot Micromouse tự hành giải mê cung thật và xe dò line — tiền trạm nóng hổi cho Chung kết UET Makerthon ngày 17/01/2027.',
     specs: [
-      'Thiết bị sẵn có: Mê cung Micromouse gỗ, robot dò line, Drone trưng bày, laptop tuning',
+      'Map Micromouse trải sàn 1,44m × 1,44m (8×8 ô chuẩn 18cm) – khách đứng quanh xem robot tự tìm tâm mê cung',
+      'Bàn nhỏ góc sau: Drone trưng bày + laptop tuning; robot dò line chạy xen kẽ trên map',
       'Thử thách 30–45s: Quan sát robot tìm đường + trả lời nhanh 1 câu hỏi AI/Công nghệ/9-1',
       'Lưu ý kỹ thuật: Đặt lùi vào bóng râm bên trong trại để nắng gắt không nhiễu cảm biến hồng ngoại',
       'Chi phí phát sinh: ~0đ (tận dụng 100% tài nguyên chuẩn bị Makerthon)'
@@ -124,17 +125,17 @@ export const CAMERA_PRESETS = {
   station4: {
     id: 'station4',
     label: 'Trạm 4: Tình nguyện',
-    pos: [0.0, 2.0, 2.5],
-    target: [0, 1.25, -0.95],
+    pos: [1.4, 2.4, 4.4],
+    target: [1.8, 1.15, -0.1],
     title: 'Trạm 4: Tình nguyện tốt — Mầm Xanh Số (ECO-TECH)',
     badge: 'Tiêu chí 4/5 • Vũ khí BGK',
     club: 'uetX (IoT) × 5SS (Cộng đồng)',
     summary:
-      'Kể câu chuyện “Tình nguyện bằng Công nghệ – Tech for Good”: Lồng ươm mầm tự động IoT nuôi cây thật đặt trước Backdrop Cây Công Nghệ 5 Tốt nở kín hàng trăm lá cam kết sống xanh.',
+      'Kể câu chuyện “Tình nguyện bằng Công nghệ – Tech for Good”: Lồng ươm mầm tự động IoT nuôi cây thật trong trại, kết nối với Cây Công Nghệ 5 Tốt đứng ngoài trại nở kín hàng trăm lá cam kết sống xanh.',
     specs: [
       'Lồng ươm mầm IoT uetX: trồng rau mầm thật trước 4–5 ngày, màn hình OLED hiện nhiệt/ẩm (24°C | 78%)',
       'Tương tác 10s: Khách tự tay chạm cảm biến / bấm nút bật đèn – phun sương thử nghiệm ngay tại chỗ',
-      'Cây Công Nghệ 5 Tốt (in chung Backdrop): 600–800 lá giấy dán sẵn keo 2 mặt để khách viết cam kết 9/1',
+      'Cây Công Nghệ 5 Tốt đặt riêng BÊN NGOÀI trại (cạnh phải, cao ~2,6m): 600–800 lá giấy dán sẵn keo 2 mặt để khách viết cam kết 9/1, không chắn lối đi trong trại',
       'Quà xanh tùy chọn: 250 gói hạt giống rau mầm/hướng dương in QR Bình chọn gian trại UET'
     ],
     judgePoint: 'Ghi điểm tuyệt đối với BGK TW Hội ở 2 từ khóa vàng: Chuyển đổi số xanh & Lan tỏa cộng đồng.'
@@ -345,7 +346,7 @@ export const PITCH_SEGMENTS = [
     seconds: 45,
     title: 'Điểm Nhấn Xanh & Kết Nối 77 Năm 09/01',
     camera: 'station4',
-    cue: 'Chỉ trực tiếp vào rau mầm thật trong Lồng ươm IoT và tán lá rực rỡ trên Backdrop Cây Công Nghệ 5 Tốt.',
+    cue: 'Chỉ trực tiếp vào rau mầm thật trong Lồng ươm IoT và tán lá rực rỡ trên Cây Công Nghệ 5 Tốt đứng ngoài trại.',
     script:
       '“Thưa BGK, với sinh viên Công nghệ, tình nguyện không chỉ bằng đôi tay mà còn bằng tri thức. Đây là lồng ươm mầm tự động IoT đang nuôi mầm xanh thật ngay tại sân vận động; còn phía sau là Cây Công Nghệ 5 Tốt — sáng nay chỉ là những đường mạch khô khan, nhưng nhờ hàng trăm cam kết sống xanh của sinh viên các trường bạn dán lên, công nghệ đã thực sự nở hoa vì cộng đồng.”'
   },
