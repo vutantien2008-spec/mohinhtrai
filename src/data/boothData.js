@@ -7,7 +7,7 @@ export const EVENT_META = {
   date: 'Thứ Bảy, 09/01/2027 • 08:00 – 17:30',
   deadline: '25/12/2026',
   venue: 'Sân vận động Học viện An ninh nhân dân (C500), Hà Nội',
-  dimensions: '3m × 5m × cao 3,6m (15m²)',
+  dimensions: '3m × 6m × cao 3,6m (18m²)',
   teamLimit: 'Tối đa 20 thành viên (5SS: 7 • RC: 7 • uetX: 6)',
   scoring: '50% Ban Giám khảo + 50% Bình chọn trực tiếp'
 };
@@ -18,15 +18,15 @@ export const CAMERA_PRESETS = {
     label: 'Toàn cảnh',
     pos: [5.2, 3.8, 6.4],
     target: [0, 1.45, 0.2],
-    title: 'Tổng thể Gian trại UET S-Tech Station (3m × 5m × 3,6m)',
+    title: 'Tổng thể Gian trại UET S-Tech Station (3m × 6m × 3,6m)',
     badge: '5SS × RC × uetX',
     club: 'Liên quân 3 CLB VNU-UET',
     summary:
       'Kết hợp phần cứng chuyển động thật (Robot Nhện, Mê cung Micromouse, Lồng ươm IoT, Cánh tay Robot) cùng mô hình 5 Trạm SV5T & Đa ngôn ngữ không lỗi điện, phủ kín mặt tiền 3D ngoài trời ban ngày.',
     specs: [
-      'Khung chuẩn BTC: ngang 5,0m × sâu 3,0m × cao 3,6m',
+      'Khung chuẩn BTC: ngang 6,0m × sâu 3,0m × cao 3,6m',
       'Cổng vòm 3D fomex CNC đa lớp gắn Ngôi sao 5 cánh & Chim bồ câu mạch điện tử 77 năm',
-      'Thảm navy toàn sàn 15m² + thảm đường đua mở rộng phía trước cổng',
+      'Thảm navy toàn sàn 18m² + thảm đường đua mở rộng phía trước cổng',
       'Phễu trải nghiệm 90 giây: chơi 2/5 trạm → quét QR Vote → nhận quà ngay'
     ],
     judgePoint: 'Cân bằng hoàn hảo 50% điểm BGK (ý tưởng SV5T + bản sắc công nghệ UET) và 50% Bình chọn trực tiếp.'
@@ -40,7 +40,7 @@ export const CAMERA_PRESETS = {
     badge: 'Ăn điểm 50% BGK',
     club: '5SS Thiết kế • uetX Gia cố',
     summary:
-      'Khắc phục điểm yếu bạt phẳng dễ chìm giữa sân vận động: vòm fomex 5–8mm cắt CNC 2 lớp rộng trọn 5m, cao 0,9m buộc thẳng lên xà sắt 3,6m của BTC.',
+      'Khắc phục điểm yếu bạt phẳng dễ chìm giữa sân vận động: vòm fomex 5–8mm cắt CNC 2 lớp rộng trọn 6m, cao 0,9m buộc thẳng lên xà sắt 3,6m của BTC.',
     specs: [
       'Bảng màu tương phản cao dưới nắng: Navy #0B1F4B • Trắng • Vàng sao #FFC82C • Cyan #00D2FF',
       'Biểu tượng Chim bồ câu trắng 77 năm cách điệu đường mạch PCB kết hợp Ngôi sao 5 Tốt',
@@ -54,8 +54,8 @@ export const CAMERA_PRESETS = {
     label: 'Góc chim bay',
     pos: [0.0, 8.6, 2.6],
     target: [0, 0.4, 0.25],
-    title: 'Bố cục Mặt bằng 3m × 5m (Chia 5 Trạm hình chữ U không tắc hàng)',
-    badge: 'Layout 15m²',
+    title: 'Bố cục Mặt bằng 3m × 6m (Chia 5 Trạm hình chữ U không tắc hàng)',
+    badge: 'Layout 18m²',
     club: 'Điều phối luồng khách 5SS',
     summary:
       'Mở rộng lối đi chữ U thông thoáng cho 2 chiều khách vào – ra. Khu hậu cần sạc pin & dự phòng đặt kín sau backdrop để mặt trại luôn sạch gọn khi BGK chấm.',
@@ -224,7 +224,7 @@ export const TIMELINE_ITEMS = [
   },
   {
     date: '23/12 – 24/12',
-    phase: 'Hoàn thiện Hồ sơ Thiết kế 3m×5m',
+    phase: 'Hoàn thiện Hồ sơ Thiết kế 3m×6m',
     owner: '5SS + duyệt RC, uetX',
     urgent: false,
     tasks: 'Xuất phối cảnh mặt tiền 3D, sơ đồ 5 trạm, bảng thuyết minh ý tưởng, danh mục thiết bị an toàn & dự toán gửi BTC.'
@@ -269,12 +269,12 @@ export const TIMELINE_ITEMS = [
 export const BUDGET_ITEMS = [
   {
     category: '1. Mặt tiền 3D & In ấn chống chói',
-    detail: 'Cắt CNC fomex 5–8mm cổng vòm 5m×0,9m + Backdrop Cây 5 Tốt (hiflex đế xám) + Standee Phi hành gia 1,7m + 2 khung check-in + bảng QR A1',
+    detail: 'Cắt CNC fomex 5–8mm cổng vòm 6m×0,9m + Backdrop Cây 5 Tốt (hiflex đế xám) + Standee Phi hành gia 1,7m + 2 khung check-in + bảng QR A1',
     cost: 3000000
   },
   {
     category: '2. Trải sàn & Gia cố chịu gió',
-    detail: 'Thảm nỉ navy 15m² + thảm đua mini + dây rút bản to, thanh PVC/nẹp gỗ đỡ fomex, băng keo cường lực',
+    detail: 'Thảm nỉ navy 18m² + thảm đua mini + dây rút bản to, thanh PVC/nẹp gỗ đỡ fomex, băng keo cường lực',
     cost: 850000
   },
   {

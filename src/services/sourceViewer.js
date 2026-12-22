@@ -10,7 +10,7 @@ export const REPO_INFO = {
 export const REPO_FILES = [
   { path: 'index.html', desc: 'Cấu trúc giao diện trang chính' },
   { path: 'src/data/boothData.js', desc: 'Dữ liệu mặc định 5 Trạm, 3 CLB, Ngân sách, Timeline, BGK' },
-  { path: 'src/scene/boothScene.js', desc: 'Mô hình 3D Three.js chuẩn 3m × 5m × 3,6m' },
+  { path: 'src/scene/boothScene.js', desc: 'Mô hình 3D Three.js chuẩn 3m × 6m × 3,6m' },
   { path: 'src/main.js', desc: 'Logic điều khiển tương tác & bộ tính toán' },
   { path: 'src/styles.css', desc: 'Hệ thống giao diện & responsive' },
   { path: 'src/services/supabaseService.js', desc: 'Kết nối Supabase Auth, RLS & Cloud Database' },
