@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UET S-Tech Station • Mô hình Gian trại S-Creative Zone 2027 (5SS × RC × uetX)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#stage" class="brand-lockup">
+        <div class="brand-logos">
+          <img src="./assets/uet-logo.png" alt="Logo VNU-UET" />
+          <img src="./assets/5ss-logo.jpg" alt="Logo 5SS UET" />
+        </div>
+        <div>
+          <div class="brand-title">UET S-TECH STATION</div>
+          <div class="brand-sub">5SS × RC × uetX • S-Creative Zone 2027</div>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#stage">Mô hình 3D</a>
+        <a href="#overview">3 CLB</a>
+        <a href="#stations">5 Trạm</a>
+        <a href="#funnel">Luồng 90s</a>
+        <a href="#team">20 Nhân sự</a>
+        <a href="#budget">Ngân sách</a>
+        <a href="#pitch">BGK 3p</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="deadline-pill">
+          <span class="deadline-dot"></span>
+          <span id="heroDeadlineText">Hạn BTC: 25/12</span>
+        </div>
+        <button id="btnUserStudio" class="user-btn" title="Đăng nhập / Quản trị & Mã nguồn">
+          👤 Đăng nhập
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + Interactive 3D Stage -->
+    <section id="stage">
+      <div class="hero-header">
+        <div>
+          <div class="eyebrow">Cuộc thi Gian trại Sinh viên TW Hội • 77 năm Ngày truyền thống HSSV (09/01)</div>
+          <h1 id="heroTitle">TRẠM VŨ TRỤ 5 TỐT — UET S-TECH STATION</h1>
+          <p class="hero-tagline">
+            <strong id="heroTagline">“5 Cánh Sao Công Nghệ – Kiến Tạo Tương Lai”</strong> • Mô hình gian trại tương tác trực quan đúng tỉ lệ chuẩn <strong>3m × 5m × 3,6m</strong> tại <span id="heroVenue">SVĐ Học viện An ninh nhân dân (C500), Hà Nội</span>.
+          </p>
+        </div>
+        <div class="meta-chips">
+          <span id="heroDateChip" class="meta-chip">📅 09/01/2027 • 08:00–17:30</span>
+          <span id="heroScoringChip" class="meta-chip">⚖️ 50% BGK + 50% Bình chọn</span>
+          <span id="heroTeamChip" class="meta-chip">👥 20 Thành viên (5SS • RC • uetX)</span>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <!-- 3D Model Canvas -->
+        <div class="viewer-card">
+          <div id="presetBar" class="preset-bar"></div>
+          <div id="canvasWrap" class="viewer-canvas-wrap">
+            <div id="hoverTooltip" class="hover-tooltip"></div>
+            <div id="webglFallback" class="webgl-fallback">
+              <p><strong>Trình duyệt không hỗ trợ WebGL.</strong> Xem ảnh minh họa các trạm bên dưới:</p>
+              <img src="./assets/stations-3-4-mockup.jpg" alt="Minh họa Trạm 3 và Trạm 4" style="max-height:320px;margin:12px auto;border-radius:12px;" />
+            </div>
+          </div>
+
+          <div class="viewer-controls">
+            <div class="toggle-group">
+              <button id="toggleFlow" class="ctrl-btn active">✨ Luồng khách 90s</button>
+              <button id="toggleDims" class="ctrl-btn active">📏 Thước đo 3m×5m×3,6m</button>
+              <button id="toggleRoof" class="ctrl-btn">⛺ Mở mái xem bên trong</button>
+            </div>
+            <div class="zoom-group">
+              <span class="hint-badge">Kéo để xoay • Bấm trạm để phóng to</span>
+              <button id="btnZoomIn" class="icon-btn" title="Phóng to">+</button>
+              <button id="btnZoomOut" class="icon-btn" title="Thu nhỏ">−</button>
+              <button id="btnResetCam" class="icon-btn" title="Đặt lại góc nhìn">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Station Inspector -->
+        <aside class="inspector-card" aria-live="polite">
+          <div>
+            <div class="inspector-badge-row">
+              <span id="inspBadge" class="badge-pill">5SS × RC × uetX</span>
+              <span id="inspClub" class="club-tag">Liên quân 3 CLB</span>
+            </div>
+            <h2 id="inspTitle" class="inspector-title">Tổng thể Gian trại UET S-Tech Station</h2>
+            <p id="inspSummary" class="inspector-summary"></p>
+            <ul id="inspSpecs" class="spec-list"></ul>
+          </div>
+          <div class="judge-box">
+            <strong>Điểm ăn tiền BGK & Khách tham quan</strong>
+            <span id="inspJudge"></span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: Overview & 3-Club Advantage -->
+    <section id="overview" class="section">
+      <div class="section-head">
+        <div>
+          <h2>1. Thông số Chính thức & Khoảng Trống Chiến Thắng của UET</h2>
+          <p>Dữ liệu xác thực từ cổng TW Hội Sinh viên và khảo sát Facebook 8 trường đại học Hà Nội (HANU, HUC, HOU, NEU, HUST, FTU, HaUI, TLU).</p>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">Khung chuẩn BTC cấp</div>
+          <div class="kpi-value">3m × 5m × 3,6m</div>
+          <div class="kpi-sub">Diện tích 15m² + vòm 3D phủ nóc</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Cơ cấu chấm giải</div>
+          <div class="kpi-value">50% BGK / 50% Vote</div>
+          <div class="kpi-sub">Bình chọn trực tiếp tại Ngày hội</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Khoảng trống đối thủ</div>
+          <div class="kpi-value">Robot Sống vs Bìa Tĩnh</div>
+          <div class="kpi-sub">100% đội thắng 2025 dùng mô hình tĩnh</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Mục tiêu chuyển đổi</div>
+          <div class="kpi-value">800 – 1.200 Vote</div>
+          <div class="kpi-sub">Xử lý 3–4 khách/phút (luồng 90s)</div>
+        </div>
+      </div>
+
+      <div id="clubCards" class="grid-3"></div>
+    </section>
+
+    <!-- Section 2: 5 Interactive Stations -->
+    <section id="stations" class="section">
+      <div class="section-head">
+        <div>
+          <h2>2. Chi tiết 5 Trạm “Sinh viên 5 Tốt × Công nghệ & Đa ngôn ngữ”</h2>
+          <p>Biến 5 tiêu chí SV5T khô khan thành 5 trạm trải nghiệm thực tế — tận dụng đồ sẵn có của RC & uetX, kết hợp Trạm 3 Đa ngôn ngữ 0% điện chống quá tải.</p>
+        </div>
+      </div>
+
+      <div class="card mockup-showcase">
+        <div class="mockup-img-wrap">
+          <img src="./assets/stations-3-4-mockup.jpg" alt="Minh họa thực tế Trạm 3 Đa ngôn ngữ và Trạm 4 Mầm Xanh Số Eco-Tech" />
+        </div>
+        <div>
+          <span class="badge-pill" style="margin-bottom:8px;">Điểm nhấn mới đã tối ưu thực chiến</span>
+          <h3 style="margin:4px 0 10px;color:var(--navy);font-size:1.15rem;">Cận cảnh Trạm 3 (Đa ngôn ngữ 0% điện) & Trạm 4 (Mầm Xanh Số)</h3>
+          <p style="font-size:0.87rem;color:var(--text-muted);margin:0 0 12px;">
+            <strong>Trạm 3 (Hội nhập tốt — 5SS):</strong> Thay phần cứng rủi ro bằng <em>Vòng quay Visa 8 ngôn ngữ</em> + <em>Bảng dịch mã “Ngôn ngữ Thế giới × Ngôn ngữ Code”</em>. Nhờ vậy <strong>Cánh tay Robot của RC</strong> được giữ sức để biểu diễn đón BGK và chạy khung giờ vàng!
+          </p>
+          <p style="font-size:0.87rem;color:var(--text-muted);margin:0 0 14px;">
+            <strong>Trạm 4 (Tình nguyện tốt — uetX × 5SS):</strong> Lồng ươm mầm IoT trồng rau mầm thật (gieo trước 4–5 ngày) hiện nhiệt độ/độ ẩm thời gian thực đặt ngay trước Backdrop <em>Cây Công Nghệ 5 Tốt</em> nở kín hàng trăm lá cam kết sống xanh.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="fly-btn" data-fly="station3">Xem Trạm 3 trên mô hình 3D ↑</button>
+            <button class="fly-btn" data-fly="station4">Xem Trạm 4 trên mô hình 3D ↑</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="stationCards" class="station-grid"></div>
+    </section>
+
+    <!-- Section 3: 90s Funnel + Throughput Calculator -->
+    <section id="funnel" class="section">
+      <div class="section-head">
+        <div>
+          <h2>3. Hành trình Khách 90 Giây & Bộ Tính Công Suất Bình Chọn</h2>
+          <p>Khách chỉ cần hoàn thành <strong>2/5 trạm bất kỳ</strong> + Quét QR Bình chọn là được nhận quà ngay — đảm bảo không tắc hàng.</p>
+        </div>
+      </div>
+
+      <div class="funnel-row">
+        <div class="funnel-step">
+          <span class="funnel-time">0 – 10s</span>
+          <h4>Hút mắt từ xa</h4>
+          <p>Robot Nhện 4 chân đi bộ trên thảm trước cổng + Cổng vòm 3D cao 3,6m + MC loa kéo gọi khách.</p>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-time">10 – 20s</span>
+          <h4>Nhận Hộ chiếu</h4>
+          <p>5SS phát thẻ “Hộ Chiếu 5 Sao UET”, hướng dẫn luật siêu gọn: chọn 2 trạm bất kỳ để lấy dấu.</p>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-time">20 – 65s</span>
+          <h4>Chơi 2/5 Trạm</h4>
+          <p>Micromouse, Luồn dây LED, Vòng quay Visa 8 tiếng, hoặc chạm cảm biến IoT & dán lá Cây 5 Tốt.</p>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-time">65 – 80s</span>
+          <h4>Check-in & Vote</h4>
+          <p>Chụp ảnh khung 77 năm / Standee Phi hành gia + quét QR Bình chọn gian trại UET tại bàn Exit.</p>
+        </div>
+        <div class="funnel-step">
+          <span class="funnel-time">80 – 90s</span>
+          <h4>Nhận quà & Viral</h4>
+          <p>Bốc hộp bí ẩn / Cánh tay Robot giờ vàng nhận móc khóa RC, sticker 3 CLB, hạt giống xanh.</p>
+        </div>
+      </div>
+
+      <div class="card calc-grid">
+        <div>
+          <h3 style="margin:0 0 12px;color:var(--navy);font-size:1.05rem;">Ước tính công suất ngày thi 09/01 (08:00 – 17:30)</h3>
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>Tốc độ tiếp đón trung bình</span>
+              <span id="lblRate" class="mono">2,5 khách / phút</span>
+            </div>
+            <input id="inpRate" type="range" min="1" max="5" step="0.5" value="2.5" />
+          </div>
+          <div class="slider-row" style="margin-bottom:0;">
+            <div class="slider-label">
+              <span>Tỷ lệ khách quét QR Bình chọn thành công</span>
+              <span id="lblConv" class="mono">80%</span>
+            </div>
+            <input id="inpConv" type="range" min="50" max="95" step="5" value="80" />
+          </div>
+        </div>
+
+        <div class="calc-outputs">
+          <div class="calc-metric">
+            <strong id="outVisitors">1.200</strong>
+            <span>Lượt khách / 8h cao điểm</span>
+          </div>
+          <div class="calc-metric">
+            <strong id="outVotes" style="color:var(--cyan);">960</strong>
+            <span>Lượt Bình chọn dự kiến</span>
+          </div>
+          <div class="calc-metric">
+            <strong id="outGifts" style="color:var(--eco);">1.050</strong>
+            <span>Suất quà nên chuẩn bị</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Team 20 & 17-Day Timeline -->
+    <section id="team" class="section">
+      <div class="section-head">
+        <div>
+          <h2>4. Phân công 20 Thành viên & Timeline Cuốn Chiếu 17 Ngày</h2>
+          <p>Đúng giới hạn tối đa 20 thành viên/đội của BTC, chia 2 ca xoay vòng (08:00–12:30 & 12:30–17:30) để luôn giữ năng lượng.</p>
+        </div>
+      </div>
+
+      <div class="filter-tabs" id="clubFilterTabs">
+        <button class="filter-tab active" data-club="all">Toàn liên quân (20 người)</button>
+        <button class="filter-tab" data-club="5ss">5SS (7 người)</button>
+        <button class="filter-tab" data-club="rc">RC (7 người)</button>
+        <button class="filter-tab" data-club="uetx">uetX (6 người)</button>
+      </div>
+
+      <div id="rosterDisplay" class="grid-3" style="margin-bottom:24px;"></div>
+
+      <h3 style="margin:0 0 12px;color:var(--navy);font-size:1.1rem;">Lộ trình 17 ngày (22/12/2026 → 09/01/2027)</h3>
+      <div id="timelineGrid" class="timeline-list"></div>
+    </section>
+
+    <!-- Section 5: Budget Calculator & Risk Management -->
+    <section id="budget" class="section">
+      <div class="section-head">
+        <div>
+          <h2>5. Dự toán Ngân sách Tương tác & Quản trị Rủi ro Ngoài trời</h2>
+          <p>Kéo thanh trượt mức hỗ trợ kinh phí từ BTC TW Hội để tính ngay phần đối ứng thực tế của mỗi CLB.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin:0 0 12px;color:var(--navy);font-size:1.05rem;">Bảng Dự toán Chi phí (VNĐ)</h3>
+          <table class="budget-table">
+            <thead>
+              <tr>
+                <th>Hạng mục</th>
+                <th>Chi tiết</th>
+                <th>Dự kiến</th>
+              </tr>
+            </thead>
+            <tbody id="budgetTbody"></tbody>
+          </table>
+
+          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:600;margin-bottom:12px;cursor:pointer;">
+              <input id="chkSeeds" type="checkbox" checked />
+              Thêm gói 250 túi hạt giống Mầm Xanh in QR Vote (+450.000đ)
+            </label>
+
+            <div class="slider-row">
+              <div class="slider-label">
+                <span>Hỗ trợ kinh phí dự kiến từ BTC (sau khi duyệt hồ sơ 25/12)</span>
+                <span id="lblSupport" class="mono">2.500.000đ</span>
+              </div>
+              <input id="inpSupport" type="range" min="0" max="4500000" step="500000" value="2500000" />
+            </div>
+
+            <div class="calc-outputs">
+              <div class="calc-metric">
+                <strong id="outTotalCost" style="font-size:1.08rem;">7.850.000đ</strong>
+                <span>Tổng dự toán</span>
+              </div>
+              <div class="calc-metric">
+                <strong id="outNetCost" style="font-size:1.08rem;color:var(--cyan);">5.350.000đ</strong>
+                <span>Thực chi 3 CLB</span>
+              </div>
+              <div class="calc-metric">
+                <strong id="outPerClub" style="font-size:1.08rem;color:var(--eco);">1.783.000đ</strong>
+                <span>Mỗi CLB đóng (÷3)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0 0 12px;color:var(--navy);font-size:1.05rem;">Ma trận Quản trị Rủi ro Sân vận động Tháng 1</h3>
+          <div id="riskList" class="risk-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: 3-Minute Judge Pitch Script -->
+    <section id="pitch" class="section">
+      <div class="section-head">
+        <div>
+          <h2>6. Kịch bản Thuyết trình 3 Phút Chinh Phục Ban Giám Khảo</h2>
+          <p>Bấm “Chạy bấm giờ 3 phút” để diễn tập cùng nhịp di chuyển của đoàn BGK và tự động đồng bộ góc nhìn trên mô hình 3D.</p>
+        </div>
+      </div>
+
+      <div class="pitch-toolbar">
+        <div>
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.04em;opacity:0.8;">Bộ đếm diễn tập BGK (180 giây)</div>
+          <div id="timerDisplay" class="timer-display mono">00:00 / 03:00</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btnPitchStart" class="pitch-btn">▶ Bắt đầu bấm giờ</button>
+          <button id="btnPitchReset" class="pitch-btn secondary">↺ Đặt lại</button>
+        </div>
+      </div>
+
+      <div id="pitchGrid" class="pitch-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div><strong>UET S-Tech Station</strong> • Đề án Liên quân 5SS × UET Robotics Club (RC) × CLB Điện tử & Tự động hóa (uetX)</div>
+      <div id="cloudSyncBadge">Cuộc thi Gian trại Sinh viên S-Creative Zone • 09/01/2027 • SVĐ Học viện An ninh nhân dân</div>
+    </footer>
+  </main>
+
+  <!-- Studio Slide-Over Drawer (Auth + Live CMS + Open Source + User Management) -->
+  <div id="studioBackdrop" class="studio-backdrop" aria-hidden="true"></div>
+  <aside id="studioDrawer" class="studio-drawer" aria-label="Bảng điều khiển User & Chỉnh sửa Web">
+    <div class="studio-header">
+      <div>
+        <div class="studio-header-title">UET S-Tech Studio</div>
+        <div id="studioHeaderSub" class="studio-header-sub">Quản trị User • Chỉnh sửa Web • Mã nguồn mở</div>
+      </div>
+      <button id="btnCloseStudio" class="studio-close" aria-label="Đóng bảng điều khiển">✕</button>
+    </div>
+    <div id="studioBody" class="studio-body"></div>
+  </aside>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
