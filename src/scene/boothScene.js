@@ -246,14 +246,14 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   });
 
   // =========================================================
-  // 2. BOOTH STRUCTURE (5.0m W x 3.0m D x 3.6m H)
+  // 2. BOOTH STRUCTURE (6.0m W x 3.0m D x 3.6m H)
   // =========================================================
   const boothGroup = new THREE.Group();
   scene.add(boothGroup);
 
-  // Navy Floor Carpet (5.0m x 3.0m)
+  // Navy Floor Carpet (6.0m x 3.0m)
   const carpet = new THREE.Mesh(
-    new THREE.BoxGeometry(5.04, 0.03, 3.04),
+    new THREE.BoxGeometry(6.04, 0.03, 3.04),
     new THREE.MeshStandardMaterial({ color: '#0f2557', roughness: 0.9 })
   );
   carpet.position.set(0, 0.015, 0);
@@ -262,7 +262,7 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
 
   // Cyan Trim Border around floor
   const floorTrim = new THREE.Mesh(
-    new THREE.BoxGeometry(5.1, 0.015, 3.1),
+    new THREE.BoxGeometry(6.1, 0.015, 3.1),
     new THREE.MeshStandardMaterial({ color: '#00d2ff', roughness: 0.5 })
   );
   floorTrim.position.set(0, 0.008, 0);
@@ -271,10 +271,10 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   // White Aluminum Frame Posts (4 corners + mid-back)
   const poleMat = new THREE.MeshStandardMaterial({ color: '#f1f5f9', metalness: 0.35, roughness: 0.35 });
   const polePositions = [
-    [-2.46, 1.46],
-    [2.46, 1.46],
-    [-2.46, -1.46],
-    [2.46, -1.46]
+    [-2.96, 1.46],
+    [2.96, 1.46],
+    [-2.96, -1.46],
+    [2.96, -1.46]
   ];
   polePositions.forEach(([px, pz]) => {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 2.78, 12), poleMat);
@@ -284,42 +284,22 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   });
 
   // Top horizontal frame bars at y = 2.76
-  const barFront = new THREE.Mesh(new THREE.BoxGeometry(5.0, 0.07, 0.07), poleMat);
+  const barFront = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.07, 0.07), poleMat);
   barFront.position.set(0, 2.76, 1.46);
   const barBack = barFront.clone();
   barBack.position.set(0, 2.76, -1.46);
   const barLeft = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 3.0), poleMat);
-  barLeft.position.set(-2.46, 2.76, 0);
+  barLeft.position.set(-2.96, 2.76, 0);
   const barRight = barLeft.clone();
-  barRight.position.set(2.46, 2.76, 0);
+  barRight.position.set(2.96, 2.76, 0);
   boothGroup.add(barFront, barBack, barLeft, barRight);
-
-  // Pitched Canopy Roof (toggleable cutaway!)
-  const roofGroup = new THREE.Group();
-  const roofMat = new THREE.MeshStandardMaterial({
-    color: '#ffffff',
-    roughness: 0.65,
-    side: THREE.DoubleSide,
-    transparent: true,
-    opacity: 0.94
-  });
-  const roofLeftSlope = new THREE.Mesh(new THREE.BoxGeometry(5.12, 0.05, 1.72), roofMat);
-  roofLeftSlope.position.set(0, 3.16, -0.78);
-  roofLeftSlope.rotation.x = -0.46;
-  roofLeftSlope.castShadow = true;
-  const roofRightSlope = new THREE.Mesh(new THREE.BoxGeometry(5.12, 0.05, 1.72), roofMat);
-  roofRightSlope.position.set(0, 3.16, 0.78);
-  roofRightSlope.rotation.x = 0.46;
-  roofRightSlope.castShadow = true;
-  roofGroup.add(roofLeftSlope, roofRightSlope);
-  roofGroup.visible = false;
 
   // Side privacy half-curtains (left & right back half)
   const sidePanelMat = new THREE.MeshStandardMaterial({ color: '#0b1f4b', roughness: 0.85, side: THREE.DoubleSide });
   const sideLeft = new THREE.Mesh(new THREE.BoxGeometry(0.04, 2.72, 1.55), sidePanelMat);
-  sideLeft.position.set(-2.46, 1.38, -0.72);
+  sideLeft.position.set(-2.96, 1.38, -0.72);
   const sideRight = sideLeft.clone();
-  sideRight.position.set(2.46, 1.38, -0.72);
+  sideRight.position.set(2.96, 1.38, -0.72);
   boothGroup.add(sideLeft, sideRight);
 
   // =========================================================
@@ -377,7 +357,7 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   });
 
   const archSlab = new THREE.Mesh(
-    new THREE.BoxGeometry(5.16, 0.86, 0.14),
+    new THREE.BoxGeometry(6.16, 0.86, 0.14),
     [
       new THREE.MeshStandardMaterial({ color: '#00d2ff' }),
       new THREE.MeshStandardMaterial({ color: '#00d2ff' }),
@@ -483,7 +463,7 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   });
 
   const backdropMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(4.88, 2.7, 0.08),
+    new THREE.BoxGeometry(5.88, 2.7, 0.08),
     new THREE.MeshStandardMaterial({ map: backdropTex, roughness: 0.7 })
   );
   backdropMesh.position.set(0, 1.38, -1.42);
@@ -737,7 +717,7 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
 
   // Freestanding 3D "Cây Công Nghệ 5 Tốt" placed OUTSIDE the booth (right side)
   const techTree = new THREE.Group();
-  techTree.position.set(3.55, 0, 0.45);
+  techTree.position.set(4.05, 0, 0.45);
   techTree.rotation.y = -0.55;
 
   const planter = new THREE.Mesh(
@@ -959,9 +939,11 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   );
   spinWheelMesh.rotation.z = Math.PI / 2;
   spinWheelMesh.rotation.y = Math.PI / 2;
-  spinWheelMesh.position.set(1.75, 1.12, 0.62);
   spinWheelMesh.castShadow = true;
-  boothGroup.add(spinWheelMesh);
+  const spinWheelPivot = new THREE.Group();
+  spinWheelPivot.position.set(1.75, 1.12, 0.62);
+  spinWheelPivot.add(spinWheelMesh);
+  boothGroup.add(spinWheelPivot);
 
   // Upright "Hello, World! x Code" Board
   const codeBoardTex = createCanvasTexture(256, 320, (ctx, w, h) => {
@@ -1108,15 +1090,16 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
     new THREE.BoxGeometry(0.75, 1.7, 0.05),
     new THREE.MeshStandardMaterial({ map: astroTex, roughness: 0.45 })
   );
-  astroStandee.position.set(-2.98, 0.85, 1.48);
+  astroStandee.position.set(-3.4, 0.85, 1.48);
   astroStandee.rotation.y = 0.28;
   astroStandee.castShadow = true;
   boothGroup.add(astroStandee);
 
-  // Left Outside: Gift table (lollipops, keychains, UET shirts)
+  // Left side inside booth: Gift table (lollipops, keychains, UET shirts)
   const giftTable = new THREE.Group();
-  giftTable.position.set(-3.55, 0, -0.2);
+  giftTable.position.set(-2.68, 0, 0.1);
   giftTable.rotation.y = Math.PI / 2;
+  giftTable.scale.set(1, 1, 0.7);
   const giftTop = new THREE.Mesh(
     new THREE.BoxGeometry(1.6, 0.05, 0.7),
     new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.6 })
@@ -1259,7 +1242,7 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
     new THREE.BoxGeometry(0.68, 1.5, 0.05),
     new THREE.MeshStandardMaterial({ map: qrTex, roughness: 0.4 })
   );
-  qrStandee.position.set(2.96, 0.78, 1.52);
+  qrStandee.position.set(3.4, 0.78, 1.52);
   qrStandee.rotation.y = -0.26;
   qrStandee.castShadow = true;
   boothGroup.add(qrStandee);
@@ -1309,9 +1292,9 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
     dimsGroup.add(badge);
   }
 
-  addDimLine([-2.5, 0.08, 3.25], [2.5, 0.08, 3.25], '5,0m NGANG', [0, 0.28, 3.3]);
-  addDimLine([-3.55, 0.08, -1.5], [-3.55, 0.08, 1.5], '3,0m SÂU', [-3.85, 0.32, 0]);
-  addDimLine([2.95, 0, -1.5], [2.95, 3.6, -1.5], '3,6m CAO', [3.48, 2.05, -1.5]);
+  addDimLine([-3, 0.08, 3.25], [3, 0.08, 3.25], '6,0m NGANG', [0, 0.28, 3.3]);
+  addDimLine([-3.7, 0.08, -1.5], [-3.7, 0.08, 1.5], '3,0m SÂU', [-4.0, 0.32, 0]);
+  addDimLine([3.4, 0, -1.5], [3.4, 3.6, -1.5], '3,6m CAO', [3.93, 2.05, -1.5]);
   scene.add(dimsGroup);
 
   // =========================================================
@@ -1443,6 +1426,9 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
         mouseBot.rotation.y = Math.atan2(a.x - b.x, a.z - b.z);
       }
 
+      // Station 3 language wheel keeps turning
+      spinWheelPivot.rotation.z -= dt * 1.4;
+
       // Drone subtle hover + props spin
       droneGroup.position.y = 1.08 + Math.sin(elapsed * 2.5) * 0.03;
       droneProps.forEach((p) => { p.rotation.y += dt * 18; });
@@ -1497,7 +1483,6 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
     zoomOut: () => zoomBy(1.18),
     setFlowVisible: (v) => { flowGroup.visible = v; },
     setDimsVisible: (v) => { dimsGroup.visible = v; },
-    setRoofOpen: (open) => { roofGroup.visible = !open; },
     dispose: () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();

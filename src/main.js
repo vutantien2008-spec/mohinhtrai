@@ -254,11 +254,9 @@ sceneApi = initBoothScene({
 
 let flowOn = true;
 let dimsOn = true;
-let roofOpen = false;
 
 const btnFlow = document.getElementById('toggleFlow');
 const btnDims = document.getElementById('toggleDims');
-const btnRoof = document.getElementById('toggleRoof');
 
 btnFlow.addEventListener('click', () => {
   flowOn = !flowOn;
@@ -270,13 +268,6 @@ btnDims.addEventListener('click', () => {
   dimsOn = !dimsOn;
   btnDims.classList.toggle('active', dimsOn);
   sceneApi?.setDimsVisible(dimsOn);
-});
-
-btnRoof.addEventListener('click', () => {
-  roofOpen = !roofOpen;
-  btnRoof.classList.toggle('active', roofOpen);
-  btnRoof.textContent = roofOpen ? '⛺ Đóng mái bạt lại' : '⛺ Mở mái xem bên trong';
-  sceneApi?.setRoofOpen(roofOpen);
 });
 
 document.getElementById('btnZoomIn').addEventListener('click', () => sceneApi?.zoomIn());
