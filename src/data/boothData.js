@@ -151,6 +151,7 @@ export const CAMERA_PRESETS = {
     summary:
       'Đầu vào và đầu ra quyết định chiến thắng 50% bình chọn trực tiếp: Robot Nhện 4 chân thu hút từ xa, quầy 5SS kiểm tra 2 dấu Hộ chiếu → quét QR Vote → mở hộp quà bí ẩn.',
     specs: [
+      'Bàn thuyết trình trại (bàn phủ khăn xanh): nơi đại diện trại thuyết trình với BGK và đón khách',
       'Thảm trước cổng: Robot Nhện 4 chân & xe RC tương tác sống dừng bước khách đi qua sân vận động',
       'Quy tắc thông minh: Chỉ cần chơi 2/5 trạm (60–90s) + Quét QR Vote là nhận quà ngay',
       'Quà thực tế: Móc khóa RCUET, sticker die-cut 3 CLB, bánh kẹo snack, gói hạt giống xanh',

@@ -252,17 +252,9 @@ sceneApi = initBoothScene({
   onSelectPreset: (id) => selectPreset(id)
 });
 
-let flowOn = true;
 let dimsOn = true;
 
-const btnFlow = document.getElementById('toggleFlow');
 const btnDims = document.getElementById('toggleDims');
-
-btnFlow.addEventListener('click', () => {
-  flowOn = !flowOn;
-  btnFlow.classList.toggle('active', flowOn);
-  sceneApi?.setFlowVisible(flowOn);
-});
 
 btnDims.addEventListener('click', () => {
   dimsOn = !dimsOn;

@@ -929,10 +929,14 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   // =========================================================
   // 9. STATION 5 & OUTSIDE FRONT MAGNETS (SPIDER ROBOT, STANDEES)
   // =========================================================
-  // Compact Exit / Mystery Prize Desk inside front-center-right
+  // Blue presentation table inside front-center-right
   const exitDesk = makeDrapedTable(0.95, 0.74, 0.48, '#0b1f4b');
   exitDesk.position.set(0.35, 0.03, 1.05);
   boothGroup.add(exitDesk);
+
+  const presentationBadge = makeTextBadgeSprite('BÀN THUYẾT TRÌNH TRẠI');
+  presentationBadge.position.set(0.35, 1.0, 1.05);
+  boothGroup.add(presentationBadge);
 
   // Front Floor Racing Mat (extends outside in front of booth!)
   const matTex = createCanvasTexture(512, 256, (ctx, w, h) => {
@@ -1194,31 +1198,6 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   boothGroup.add(qrStandee);
 
   // =========================================================
-  // 10. ANIMATED 90s VISITOR FLOW RIBBON (TOGGLEABLE)
-  // =========================================================
-  const flowGroup = new THREE.Group();
-  const flowCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-1.3, 0.14, 3.05),
-    new THREE.Vector3(-0.7, 0.14, 2.2),
-    new THREE.Vector3(-0.72, 0.14, 0.6),
-    new THREE.Vector3(-0.55, 0.14, -0.3),
-    new THREE.Vector3(0.6, 0.14, -0.25),
-    new THREE.Vector3(1.15, 0.14, 0.45),
-    new THREE.Vector3(0.75, 0.14, 1.6),
-    new THREE.Vector3(1.85, 0.14, 2.35)
-  ]);
-  const flowDots = [];
-  for (let i = 0; i < 8; i++) {
-    const dot = new THREE.Mesh(
-      new THREE.SphereGeometry(0.08, 12, 12),
-      new THREE.MeshStandardMaterial({ color: '#ffc82c', emissive: '#f59e0b', emissiveIntensity: 0.8 })
-    );
-    flowGroup.add(dot);
-    flowDots.push({ mesh: dot, offset: i / 8 });
-  }
-  scene.add(flowGroup);
-
-  // =========================================================
   // 11. 3D ARCHITECTURAL DIMENSION LINES (5.0m x 3.0m x 3.6m)
   // =========================================================
   const dimsGroup = new THREE.Group();
@@ -1245,7 +1224,7 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
     { id: 'station2', label: '2', name: 'Trạm 2: Thể lực (Luồn dây & Robot • RC)', pos: [1.85, 1.6, -0.35], color: '#d97706' },
     { id: 'station3', label: '3', name: 'Trạm 3: Hội nhập (Visa 8 ngôn ngữ • 5SS)', pos: [1.85, 1.65, 0.72], color: '#4f46e5' },
     { id: 'station4', label: '4', name: 'Trạm 4: Tình nguyện (Lồng ươm IoT & Cây 5 Tốt)', pos: [0, 1.68, -0.88], color: '#16a34a' },
-    { id: 'station5', label: '5', name: 'Trạm 5: Robot Nhện, Hộ chiếu & QR Vote', pos: [-0.25, 0.85, 2.05], color: '#0b1f4b' }
+    { id: 'station5', label: '5', name: 'Trạm 5: Robot Nhện & Bàn thuyết trình trại', pos: [-0.25, 0.85, 2.05], color: '#0b1f4b' }
   ];
 
   const hotspotSprites = [];
@@ -1387,14 +1366,6 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
       // Red LED subtle blink
       buzzLed.material.emissiveIntensity = 0.45 + 0.55 * Math.abs(Math.sin(elapsed * 3.0));
 
-      // Flowing visitor dots along 90s funnel
-      if (flowGroup.visible) {
-        flowDots.forEach((d) => {
-          const u = (elapsed * 0.1 + d.offset) % 1;
-          flowCurve.getPointAt(u, d.mesh.position);
-        });
-      }
-
       // Hotspots gentle bob
       hotspotSprites.forEach((sp, idx) => {
         sp.position.y = sp.userData.baseY + Math.sin(elapsed * 2.2 + idx) * 0.04;
@@ -1421,7 +1392,6 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
     flyTo,
     zoomIn: () => zoomBy(0.84),
     zoomOut: () => zoomBy(1.18),
-    setFlowVisible: (v) => { flowGroup.visible = v; },
     setDimsVisible: (v) => { dimsGroup.visible = v; },
     dispose: () => {
       cancelAnimationFrame(rafId);
