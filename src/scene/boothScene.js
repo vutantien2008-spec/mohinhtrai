@@ -934,14 +934,6 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   exitDesk.position.set(0.35, 0.03, 1.05);
   boothGroup.add(exitDesk);
 
-  const prizeBox = new THREE.Mesh(
-    new THREE.BoxGeometry(0.28, 0.24, 0.28),
-    new THREE.MeshStandardMaterial({ color: '#ffc82c', roughness: 0.35 })
-  );
-  prizeBox.position.set(0.35, 0.9, 1.05);
-  prizeBox.castShadow = true;
-  boothGroup.add(prizeBox);
-
   // Front Floor Racing Mat (extends outside in front of booth!)
   const matTex = createCanvasTexture(512, 256, (ctx, w, h) => {
     ctx.fillStyle = '#0f172a';
@@ -1215,12 +1207,6 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
     new THREE.Vector3(0.75, 0.14, 1.6),
     new THREE.Vector3(1.85, 0.14, 2.35)
   ]);
-  const flowRibbon = new THREE.Mesh(
-    new THREE.TubeGeometry(flowCurve, 64, 0.035, 8, false),
-    new THREE.MeshStandardMaterial({ color: '#00d2ff', emissive: '#0284c7', emissiveIntensity: 0.6, transparent: true, opacity: 0.85 })
-  );
-  flowGroup.add(flowRibbon);
-
   const flowDots = [];
   for (let i = 0; i < 8; i++) {
     const dot = new THREE.Mesh(
