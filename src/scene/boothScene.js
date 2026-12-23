@@ -398,76 +398,30 @@ export function initBoothScene({ container, tooltipEl, fallbackEl, presets, onSe
   boothGroup.add(archGroup);
 
   // =========================================================
-  // 4. CENTER BACKDROP: CIRCUIT TREE (STATION 4 - ECO-TECH)
+  // 4. BACK BACKDROP: UET S-TECH STATION BANNER IMAGE
   // =========================================================
-  const backdropTex = createCanvasTexture(1024, 640, (ctx, w, h) => {
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#091a42');
-    grad.addColorStop(1, '#102b66');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
+  const BACKDROP_WIDTH = 5.88;
+  const BACKDROP_HEIGHT = 2.7;
+  const BACKDROP_IMAGE_RATIO = 3600 / 1959;
+  const backdropImageWidth = Math.min(BACKDROP_WIDTH, BACKDROP_HEIGHT * BACKDROP_IMAGE_RATIO);
 
-    // Subtle starfield dots
-    ctx.fillStyle = 'rgba(255,255,255,0.22)';
-    for (let i = 0; i < 60; i++) {
-      ctx.beginPath();
-      ctx.arc((i * 137) % w, (i * 89) % (h * 0.75), (i % 3) + 1, 0, Math.PI * 2);
-      ctx.fill();
-    }
+  const backdropBacking = new THREE.Mesh(
+    new THREE.BoxGeometry(BACKDROP_WIDTH, BACKDROP_HEIGHT, 0.08),
+    new THREE.MeshStandardMaterial({ color: '#05030a', roughness: 0.8 })
+  );
+  backdropBacking.position.set(0, 1.38, -1.42);
+  backdropBacking.receiveShadow = true;
+  boothGroup.add(backdropBacking);
 
-    // Circuit traces radiating from a central 5-point star (tree now stands outside the booth)
-    ctx.strokeStyle = 'rgba(56,189,248,0.55)';
-    ctx.lineWidth = 6;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    [
-      [w / 2 - 120, 300, 180, 300, 140, 240],
-      [w / 2 + 120, 300, w - 180, 300, w - 140, 240],
-      [w / 2 - 100, 380, 220, 460, 140, 460],
-      [w / 2 + 100, 380, w - 220, 460, w - 140, 460]
-    ].forEach(([x1, y1, x2, y2, x3, y3]) => {
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.lineTo(x3, y3);
-    });
-    ctx.stroke();
-    ctx.fillStyle = '#00d2ff';
-    [[140, 240], [w - 140, 240], [140, 460], [w - 140, 460]].forEach(([cx, cy]) => {
-      ctx.beginPath();
-      ctx.arc(cx, cy, 9, 0, Math.PI * 2);
-      ctx.fill();
-    });
-
-    ctx.fillStyle = '#ffc82c';
-    ctx.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const r = i % 2 === 0 ? 120 : 50;
-      const a = (i * Math.PI) / 5 - Math.PI / 2;
-      const x = w / 2 + Math.cos(a) * r;
-      const y = 330 + Math.sin(a) * r;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.fill();
-
-    // Header & Footer text
-    ctx.fillStyle = '#ffffff';
-    ctx.font = '800 34px "Be Vietnam Pro", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('TRẠM VŨ TRỤ 5 TỐT • UET S-TECH STATION', w / 2, 62);
-
-    ctx.fillStyle = '#93c5fd';
-    ctx.font = '600 22px "Be Vietnam Pro", sans-serif';
-    ctx.fillText('ĐẠO ĐỨC  •  HỌC TẬP  •  THỂ LỰC  •  TÌNH NGUYỆN  •  HỘI NHẬP', w / 2, h - 24);
-  });
+  const backdropTex = new THREE.TextureLoader().load('/images/phong-nen-uet-s-tech-station.png');
+  backdropTex.colorSpace = THREE.SRGBColorSpace;
+  backdropTex.anisotropy = 8;
 
   const backdropMesh = new THREE.Mesh(
-    new THREE.BoxGeometry(5.88, 2.7, 0.08),
-    new THREE.MeshStandardMaterial({ map: backdropTex, roughness: 0.7 })
+    new THREE.PlaneGeometry(backdropImageWidth, BACKDROP_HEIGHT),
+    new THREE.MeshBasicMaterial({ map: backdropTex, toneMapped: false })
   );
-  backdropMesh.position.set(0, 1.38, -1.42);
-  backdropMesh.receiveShadow = true;
+  backdropMesh.position.set(0, 1.38, -1.42 + 0.042);
   boothGroup.add(backdropMesh);
 
   // Helper to build neat draped festival tables
